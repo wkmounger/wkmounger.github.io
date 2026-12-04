@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Whitney K. Norris-Mounger, PhD, LPC-S · Research Portfolio</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+  /* UAMS palette: UAMS red, charcoal, warm grays */
+  :root {
+    --uams-red: #9d2235; --uams-red-dark: #7a1a29; --uams-red-tint: #f6e9eb;
+    --charcoal: #2b2b2b; --gray: #6b6b6b; --gray-light: #8c8c8c;
+    --surface-0: #f4f3f1; --surface-1: #ffffff; --line: #e2dfdb;
+    --text-primary: #1f1f1f; --text-secondary: #5f5f5f;
+    --good: #2e7d32; --warn: #a86400; --bad: #b3261e;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--surface-0); color: var(--text-primary);
+         font: 15px/1.55 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  a { color: var(--uams-red); }
+
+  /* Header */
+  .masthead { background: var(--charcoal); color: #fff; border-top: 6px solid var(--uams-red); }
+  .masthead .inner { max-width: 1100px; margin: 0 auto; padding: 34px 24px 28px; display: flex; justify-content: space-between; gap: 28px; flex-wrap: wrap; }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-weight: 600; font-size: 32px; margin: 0 0 8px; letter-spacing: .2px; }
+  .appt { margin: 0; color: #d9d6d2; font-size: 14.5px; }
+  .appt strong { color: #fff; font-weight: 600; }
+  .ids { margin-top: 14px; display: flex; gap: 18px; flex-wrap: wrap; font-size: 13.5px; }
+  .ids a { color: #fff; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,.35); }
+  .ids a:hover { border-color: #fff; }
+  .themes { margin-top: 14px; display: flex; gap: 6px; flex-wrap: wrap; }
+  .theme { font-size: 12px; padding: 3px 10px; border-radius: 999px; background: rgba(255,255,255,.1); color: #eee; }
+  .logo { height: 44px; display: block; margin-bottom: 18px; }
+  .qr { text-align: center; font-size: 11.5px; color: #cfcac4; }
+  .qr img { width: 92px; height: 92px; display: block; border-radius: 6px; background: #fff; padding: 4px; margin-bottom: 4px; }
+
+  /* At a glance band */
+  .glance { background: var(--surface-1); border-bottom: 1px solid var(--line); }
+  .glance .inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(6, 1fr); }
+  .fig { padding: 20px 22px; border-left: 1px solid var(--line); }
+  .fig:first-child { border-left: none; }
+  .fig .k { font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--uams-red); font-weight: 700; }
+  .fig .v { font-family: Georgia, serif; font-size: 30px; font-weight: 600; line-height: 1.2; margin-top: 4px; font-variant-numeric: tabular-nums; }
+  .fig .d { font-size: 12.5px; color: var(--text-secondary); }
+  @media (max-width: 820px) { .glance .inner { grid-template-columns: repeat(2, 1fr); } .fig { border-left: none; border-top: 1px solid var(--line); } }
+
+  nav { position: sticky; top: 0; z-index: 5; background: var(--surface-0); border-bottom: 1px solid var(--line); }
+  nav .inner { max-width: 1100px; margin: 0 auto; padding: 10px 24px; display: flex; gap: 22px; flex-wrap: wrap; font-size: 13.5px; }
+  nav a { color: var(--charcoal); text-decoration: none; font-weight: 600; }
+  nav a:hover { color: var(--uams-red); }
+
+  main { max-width: 1100px; margin: 0 auto; padding: 8px 24px 60px; }
+  section { padding-top: 34px; scroll-margin-top: 50px; }
+  h2 { font-family: Georgia, serif; font-weight: 600; font-size: 23px; margin: 0 0 4px; color: var(--charcoal);
+       padding-bottom: 8px; border-bottom: 2px solid var(--uams-red); }
+  h3 { font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--text-secondary); margin: 22px 0 8px; }
+  .panel { background: var(--surface-1); border: 1px solid var(--line); border-radius: 8px; padding: 6px 18px; margin-top: 14px; }
+  .note { font-size: 13px; color: var(--text-secondary); margin: 10px 0 0; }
+
+  /* Lists */
+  .item { padding: 12px 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 110px 1fr auto; gap: 16px; align-items: baseline; }
+  .item:last-child { border-bottom: none; }
+  .when { font-size: 13px; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+  .what { font-size: 14.5px; }
+  .meta { font-size: 13px; color: var(--text-secondary); margin-top: 2px; }
+  .side { font-size: 12.5px; color: var(--text-secondary); text-align: right; white-space: nowrap; }
+  .role-pi { color: var(--uams-red); font-weight: 700; }
+  .first { border-left: 3px solid var(--uams-red); padding-left: 12px; margin-left: -15px; }
+  .pill { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .03em; padding: 1px 8px; border-radius: 999px; vertical-align: 2px; margin-left: 6px; }
+  .pill.fa { background: var(--uams-red); color: #fff; }
+  .pill.st { border: 1px solid var(--gray-light); color: var(--text-secondary); }
+  .pill.funded { background: #e7f2e8; color: var(--good); }
+  .pill.pending { background: #fbf0dc; color: var(--warn); }
+  .legend { font-size: 12.5px; color: var(--text-secondary); display: flex; gap: 16px; align-items: center; margin-top: 10px; }
+  .sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+
+  .pipeline { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 14px; }
+  @media (max-width: 760px) { .pipeline { grid-template-columns: 1fr; } .item { grid-template-columns: 1fr; gap: 2px; } .side { text-align: left; } }
+  .stage { background: var(--surface-1); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; }
+  .stage h4 { margin: 0 0 10px; font-size: 14px; }
+  .card { border: 1px solid var(--line); border-radius: 6px; padding: 9px 12px; margin-bottom: 8px; font-size: 13.5px; }
+  .card.fa { border-left: 4px solid var(--uams-red); background: var(--uams-red-tint); }
+  .card .j { color: var(--text-secondary); font-size: 12.5px; }
+  .chartbox { position: relative; height: 300px; margin: 14px 0 6px; }
+  details summary { cursor: pointer; color: var(--uams-red); font-size: 13px; margin: 6px 0 10px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th { text-align: left; font-size: 11.5px; letter-spacing: .05em; text-transform: uppercase; color: var(--text-secondary); padding: 6px 8px; border-bottom: 1px solid var(--line); }
+  td { padding: 8px; border-bottom: 1px solid var(--line); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 12px 0; }
+  .chip { font-size: 12.5px; padding: 3px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface-0); }
+  footer { max-width: 1100px; margin: 0 auto; padding: 0 24px 40px; color: var(--text-secondary); font-size: 12px; }
+
+  /* Private tenure view (only when show_tenure is on) */
+  .clock { height: 10px; background: var(--line); border-radius: 5px; overflow: hidden; margin: 14px 0 8px; }
+  .clock div { height: 100%; background: var(--uams-red); }
+</style>
+</head>
+<body>
+
+<header class="masthead"><div class="inner">
+  <div>
+    
+    <h1>Whitney K. Norris-Mounger, PhD, LPC-S</h1>
+    <p class="appt"><strong>Assistant Professor</strong>, College of Nursing, Department of Graduate Studies & Faculty Affairs</p>
+    <p class="appt"><strong>Secondary appointment</strong>, College of Public Health, Department of Health Behavior & Health Education</p>
+    <p class="appt">University of Arkansas for Medical Sciences</p>
+    <div class="ids">
+      <a href="https://orcid.org/0000-0002-2675-0083">ORCID 0000-0002-2675-0083</a>
+      <a href="https://scholar.google.com/citations?user=9I2h1GEAAAAJ">Google Scholar</a>
+      <a href="https://www.webofscience.com/wos/author/record/KYQ-0810-2024">Web of Science</a>
+      <a href="mailto:wnorris2@uams.edu">wnorris2@uams.edu</a>
+    </div>
+    <div class="themes"><span class="theme">EEG neurofeedback & neuromodulation</span><span class="theme">Trauma & sexual violence</span><span class="theme">Implementation science</span><span class="theme">Perinatal & maternal-infant sleep</span></div>
+  </div>
+  <div class="qr"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAXIAAAFyAQAAAADAX2ykAAAC60lEQVR4Xu1bW26rMBA9vkG6nyB1AVkK2UHX1J3hpXQBleDzSqCp5mGHKlIw0qUy7ZwPSogVDXM845ljNxD2IP7ZMxqAj38O94/7Zw2fDz4ffD6U42fESzA0CLepAaLciRem9J1+/BnvW46zvy+IgV7+jBeioSUtuYhoBnp+dh8ynP19f6v9HKY5YIVVxPCXaAA4ups043+rf0pRm38ycYYAXGYAErpdeOiearPf7dlZT/bjkiIZl8fm2P2505+VjG9JczEyqyF0xrSuxArn95T8RqmSu2w7F9GyCAOLFtDObxFqm/9aP99h8dtywHIlrYV1htfPJ4vfVX+EfmTjJVOndG05OzPt/J6MX62fCdPLDLRzQ5iaGXxJlTRjSum5uvxTWz6szZ51/GaYoMHrr16yBOLxe7L4TfONCypJw1w/i0hJb9fZ8nPsFq+vylBn/Moyq/okySIsELp5Jeb+SEssj9+Txe8X/VnbXBOcaZC7TLdU0s7vyfjVfEJv3OJKVh7af0HaYS63EG5aSWclq7b84/Y8h+nPPS0Nxavokcxl+9EEsBgduxGhJ19/C1HbfFN+A9qRQv/OrZF+5P2j14/UPUkLJajNfrdnA9oLiWB116osIef1N3/r6+/J1t+kT97LqDHXXFpOr5tg53cLteWTrD9L/No2kZ3k4HeRZ3bx+nkbdfJrXVEKWFWdbf8odcLeH5WgTn5X+0dZkDSSkzTp/BahTn6T6dIa2U6/ShsWxCZC+/q7hdr4NXvs/CQvx+9raSMV1kmJrtX+YlTq/2LstT/vFX2J1aw6G3z/txR7/f/d42nAEmiY7KS77vTTyM9c3yjAd/O1hQd75BCHNETxaifd1//OUL39J9MfjvZnOv/cco01AYi3y8xyJSjeAsCaZWA52vx2tD3++8+x1z9Jn1TINlHaK9LSWaVJ3/8txF7/Hz1+tYMgkFYp9Uuz3K05P9yeo9/Xf///5gf3p/tzDZ8PPh98PpTjE82fEBxF9IttAAAAAElFTkSuQmCC" alt="QR code linking to this page">Scan to share</div>
+</div></header>
+
+<div class="glance"><div class="inner">
+  <div class="fig"><div class="k">Publications</div><div class="v">17</div>
+    <div class="d">9 published · 1 accepted · 7 under review</div></div>
+  <div class="fig"><div class="k">First-author</div><div class="v">10</div>
+    <div class="d">of 17 publications</div></div>
+  <div class="fig"><div class="k">Funded as PI</div><div class="v">2</div>
+    <div class="d">active awards</div></div>
+  <div class="fig"><div class="k">Pending grants</div><div class="v">1</div>
+    <div class="d">K23 Career Development Award</div></div>
+  <div class="fig"><div class="k">Citations</div><div class="v">—</div>
+    <div class="d">h-index —</div></div>
+  <div class="fig"><div class="k">Presentations</div><div class="v">11</div>
+    <div class="d">6 national / international</div></div>
+</div></div>
+
+<nav><div class="inner">
+  <a href="#funding">Funding</a><a href="#publications">Publications</a><a href="#presentations">Presentations</a>
+  <a href="#teaching">Teaching &amp; Mentoring</a><a href="#service">Service &amp; Peer Review</a><a href="#honors">Honors</a>
+  
+</div></nav>
+
+<main>
+
+
+
+<!-- ============================== FUNDING -->
+<section id="funding">
+  <h2>Research Funding</h2>
+  
+    
+    
+    <h3>Active awards</h3>
+    <div class="panel">
+    
+      <div class="item first">
+        <div class="when">2025–2027</div>
+        <div><div class="what"><strong>High-density EEG network analysis of resting-state functional connectivity patterns and behavioral correlates in large pediatric population</strong></div>
+          <div class="meta">UAMS Translational Research Institute · TRI K12 Scholar Program</div></div>
+        <div class="side"><span class="role-pi">Principal Investigator</span></div>
+      </div>
+    
+      <div class="item first">
+        <div class="when">2025–2026</div>
+        <div><div class="what"><strong>Machine learning prediction of behavioral functioning from EEG network features in a pediatric sample</strong></div>
+          <div class="meta">UAMS College of Nursing · Intramural Pilot Program</div></div>
+        <div class="side"><span class="role-pi">Principal Investigator</span></div>
+      </div>
+    
+      <div class="item">
+        <div class="when">2024–2029</div>
+        <div><div class="what"><strong>Understanding the screening to care transition for marginalized rape survivors</strong></div>
+          <div class="meta">Agency for Healthcare Research and Quality · R01HS029673 (via University of Missouri-Kansas City) · PI: RaeAnn Anderson</div></div>
+        <div class="side">Postdoctoral Fellow<br>$1,931,830</div>
+      </div>
+    
+    </div>
+    
+  
+    
+    
+    <h3>Pending</h3>
+    <div class="panel">
+    
+      <div class="item first">
+        <div class="when">Submitted Oct 2026</div>
+        <div><div class="what"><strong>Sleep across the maternal-infant dyad: An actigraphy-based study of cannabis use as a potential causal pathway between maternal prenatal sleep and infant sleep</strong></div>
+          <div class="meta">NIDA · K23 Career Development Award</div></div>
+        <div class="side"><span class="role-pi">Principal Investigator</span></div>
+      </div>
+    
+    </div>
+    
+  
+    
+    
+    <h3>Completed</h3>
+    <div class="panel">
+    
+      <div class="item">
+        <div class="when">2024–2025</div>
+        <div><div class="what"><strong>Protective Environment & Community Empowerment (PEACE) Initiative for Rape Prevention</strong></div>
+          <div class="meta">CDC Rape Prevention Education / Arkansas Department of Health · PI: Ashley Connors (Program Director)</div></div>
+        <div class="side">Postdoctoral Fellow<br>$76,375</div>
+      </div>
+    
+      <div class="item first">
+        <div class="when">2022–2024</div>
+        <div><div class="what"><strong>Exploration of factors impacting the implementation of neurofeedback in outpatient mental health treatment</strong></div>
+          <div class="meta">University of Arkansas for Medical Sciences</div></div>
+        <div class="side"><span class="role-pi">Principal Investigator</span></div>
+      </div>
+    
+    </div>
+    
+  
+    
+    
+    <h3>Submitted, not funded</h3>
+    <div class="panel">
+    
+      <div class="item first">
+        <div class="when">Submitted May 2025</div>
+        <div><div class="what"><strong>Exploration of attitudes toward transgender athletes in southern university setting</strong></div>
+          <div class="meta">American Psychological Foundation · Springfield Fund</div></div>
+        <div class="side"><span class="role-pi">Principal Investigator</span><br>$20,974</div>
+      </div>
+    
+      <div class="item first">
+        <div class="when">Submitted May 2025</div>
+        <div><div class="what"><strong>Charting the future of neurofeedback: A Delphi study of experts' perspectives on research priorities</strong></div>
+          <div class="meta">Foundation for Neurofeedback and Neuromodulation Research</div></div>
+        <div class="side"><span class="role-pi">Principal Investigator</span><br>$3,000</div>
+      </div>
+    
+    </div>
+    
+  
+</section>
+
+<!-- ============================== PUBLICATIONS -->
+<section id="publications">
+  <h2>Publications</h2>
+
+  <h3>Peer-reviewed papers by year</h3>
+  <div class="panel">
+    <div class="legend">
+      <span><span class="sw" style="background: var(--uams-red)"></span>First-author, published</span>
+      <span><span class="sw" style="background: #d9a3ac"></span>First-author, in review / accepted</span>
+      <span><span class="sw" style="background: var(--gray)"></span>Co-author, published</span>
+      <span><span class="sw" style="background: #cfcfcf"></span>Co-author, in review / accepted</span>
+    </div>
+    <div class="chartbox"><canvas id="pubChart" aria-label="Peer-reviewed papers per year by authorship and stage"></canvas></div>
+    <p class="note" style="margin-top:0">Published papers by year of publication; papers in review by year submitted.</p>
+    <details><summary>Show as table</summary>
+      <table><thead><tr><th>Year</th><th>First-author, published</th><th>First-author, in review</th><th>Co-author, published</th><th>Co-author, in review</th></tr></thead><tbody>
+      <tr><td>2022</td><td>1</td><td>0</td><td>0</td><td>0</td></tr><tr><td>2023</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>2024</td><td>2</td><td>0</td><td>0</td><td>0</td></tr><tr><td>2025</td><td>1</td><td>1</td><td>1</td><td>2</td></tr><tr><td>2026</td><td>1</td><td>2</td><td>1</td><td>3</td></tr>
+      </tbody></table>
+    </details>
+  </div>
+
+  <h3>In the pipeline</h3>
+  <div class="pipeline">
+    
+    
+    <div class="stage">
+      <h4>Under review (7)</h4>
+      
+        <div class="card fa">Associations between Posttraumatic Stress Symptoms and Resilience Factors in Parenting Women College Students<span class="pill fa">First author</span>
+          <div class="j">Journal of Trauma & Dissociation · Submitted Nov 2026</div></div>
+      
+        <div class="card fa">'Help with homelessness': Results from a city-wide sexual violence needs assessment<span class="pill fa">First author</span>
+          <div class="j">Progress in Community Health Partnerships: Research, Education, and Action · Submitted Oct 2025</div></div>
+      
+        <div class="card fa">Stimulating Distress or Recovery? Rethinking Exposure in rTMS Protocols for PTSD<span class="pill fa">First author</span>
+          <div class="j">Transcranial Magnetic Stimulation · Submitted Aug 2026</div></div>
+      
+        <div class="card">Is Infant Caregiving Protective Against Postpartum Nicotine Craving and Use? A Longitudinal Ecological Momentary Assessment Study
+          <div class="j">Psychology of Addictive Behaviors · Submitted Nov 2026</div></div>
+      
+        <div class="card">Severe Maternal Morbidity and Risk of Postpartum Mental Health and Substance Use Disorders: A Claims-Based Cohort Study
+          <div class="j">Archives of Women's Mental Health · Submitted Nov 2026</div></div>
+      
+        <div class="card">Consideration of racial and sexual identification in the labeling of unwanted sexual experiences
+          <div class="j">Journal of Interpersonal Violence · Submitted Dec 2025</div></div>
+      
+        <div class="card">Results from a pilot randomized trial of a text message-delivered sexual violence harm reduction intervention among college students
+          <div class="j">Pilot & Feasibility Trials · Submitted Oct 2025</div></div>
+      
+    </div>
+    
+    
+    <div class="stage">
+      <h4>Accepted (1)</h4>
+      
+        <div class="card">"Just in Time": Findings From Qualitative Interviews with College Students about a Text Message-Based Sexual Violence and Alcohol Harm Reduction Program
+          <div class="j">JMIR Formative Research · Accepted</div></div>
+      
+    </div>
+    
+  </div>
+
+  
+    
+    <h3>Published: peer-reviewed</h3>
+    <p class="note" style="margin-top:-4px">Already-published work only. Papers under review or accepted are listed in the pipeline above.</p>
+    <div class="panel">
+    
+      <div class="item">
+        <div class="when">2026</div>
+        <div><div class="what">Allen, A.M., Baurley, J., Linde-Krieger, L.B., Chalke, A., <strong>Norris, W.K.</strong>, Xia, X., & Clawson, A.H. Exploring hormonal influences on nicotine craving and use across the perinatal period: A prospective longitudinal study. <em>Drug and Alcohol Dependence Reports</em>.
+            <a href="https://doi.org/10.1016/j.dadr.2026.100469">doi:10.1016/j.dadr.2026.100469</a></div>
+          
+          </div>
+        <div class="side"></div>
+      </div>
+    
+      <div class="item first">
+        <div class="when">2026</div>
+        <div><div class="what"><strong>Norris, W.K.</strong>, Allison, M.K., Shaw-Smith, E., Pro, G., Curran, G.M., Rojo, M. 'Amazing and Daunting': Providers' perspectives on the implementation of neurofeedback. <em>Global Implementation Research and Applications</em>.
+            <a href="https://doi.org/10.1007/s43477-026-00237-2">doi:10.1007/s43477-026-00237-2</a></div>
+          <div class="meta"><span class="pill fa" style="margin-left:0">First author</span></div>
+          </div>
+        <div class="side"></div>
+      </div>
+    
+      <div class="item first">
+        <div class="when">2025</div>
+        <div><div class="what"><strong>Norris, W.K.</strong>, Allison, M.K., Larson-Prior, L., Anderson, J.C., Rojo, M. Cost, research, and education: Providers' perspectives on making neurofeedback more accessible. <em>Applied Psychophysiology and Biofeedback</em>.
+            <a href="https://doi.org/10.1007/s10484-025-09744-8">doi:10.1007/s10484-025-09744-8</a></div>
+          <div class="meta"><span class="pill fa" style="margin-left:0">First author</span></div>
+          </div>
+        <div class="side"></div>
+      </div>
+    
+      <div class="item">
+        <div class="when">2025</div>
+        <div><div class="what">Allison, M.K., Fradley, M., <strong>Norris, W.K.</strong>, & Zielinski, M.J. Barriers to Accessing Health Care for Women 3-5 Years Post-Release from Incarceration. <em>European Journal of Psychotraumatology</em>.
+            <a href="https://doi.org/10.1080/20008066.2024.2447187">doi:10.1080/20008066.2024.2447187</a></div>
+          
+          </div>
+        <div class="side"></div>
+      </div>
+    
+      <div class="item first">
+        <div class="when">2024</div>
+        <div><div class="what"><strong>Norris, W.K.</strong>, Pro, G., Shaw-Smith, E., Curran, G.M., & Rojo, M. Setting factors associated with licensed psychotherapists' interest in the implementation of electroencephalogram neurofeedback into practice. <em>Practice Innovations</em>.
+            <a href="https://doi.org/10.1037/pri0000256">doi:10.1037/pri0000256</a></div>
+          <div class="meta"><span class="pill fa" style="margin-left:0">First author</span></div>
+          </div>
+        <div class="side"></div>
+      </div>
+    
+      <div class="item first">
+        <div class="when">2022</div>
+        <div><div class="what"><strong>Norris, W.K.</strong>, Allison, M.K., Fradley, M., Zielinski, M.J. 'You're Setting a Lot of People Up for Failure': What Formerly Incarcerated Women with a History of Sexual Violence Would Tell Healthcare Decision-Makers. <em>Health and Justice</em>.
+            <a href="https://doi.org/10.1186/s40352-022-00166-w">doi:10.1186/s40352-022-00166-w</a></div>
+          <div class="meta"><span class="pill fa" style="margin-left:0">First author</span></div>
+          </div>
+        <div class="side"></div>
+      </div>
+    
+      <div class="item first">
+        <div class="when">2024</div>
+        <div><div class="what"><strong>Norris, W.K.</strong>, Allison, M.K., Fisher, S., & Curran, G. Implementation Science Application to EEG Neurofeedback Research: A Call to Action. <em>Journal of Neuroregulation</em>.
+            <a href="https://doi.org/10.15540/nr.11.2.211">doi:10.15540/nr.11.2.211</a></div>
+          <div class="meta"><span class="pill fa" style="margin-left:0">First author</span></div>
+          </div>
+        <div class="side"></div>
+      </div>
+    
+    </div>
+  
+    
+    <h3>Published: other publications</h3>
+    
+    <div class="panel">
+    
+      <div class="item first">
+        <div class="when">Mar 2021</div>
+        <div><div class="what"><strong>Norris, W.K.</strong> Five regrets of the counselor. <em>Counseling Today</em>.
+            <a href="https://ctarchive.counseling.org/2021/03/five-regrets-of-the-counselor/">link</a></div>
+          <div class="meta"><span class="pill fa" style="margin-left:0">First author</span></div>
+          </div>
+        <div class="side"></div>
+      </div>
+    
+      <div class="item first">
+        <div class="when">Dec 2018</div>
+        <div><div class="what"><strong>Norris, W.K.</strong> Some thoughts on thoughts: The inner critic and self-talk. <em>Counseling Today</em>.
+            <a href="https://ctarchive.counseling.org/2018/12/some-thoughts-on-thoughts-the-inner-critic-and-self-talk/">link</a></div>
+          <div class="meta"><span class="pill fa" style="margin-left:0">First author</span></div>
+          </div>
+        <div class="side"></div>
+      </div>
+    
+    </div>
+  
+  <p class="note">"Cited" = times other papers have cited this one (OpenAlex).</p>
+</section>
+
+<!-- ============================== PRESENTATIONS -->
+<section id="presentations">
+  <h2>Presentations</h2>
+  
+    
+    
+    <h3>International</h3>
+    <div class="panel">
+    
+      <div class="item first">
+        <div class="when">Sep 2025</div>
+        <div><div class="what">Are Personality Traits Associated with Mental Health Providers' Interest in and Likelihood of Implementing EEG Neurofeedback into their Practice</div><div class="meta">Norris, W.K. & Kemp, A.S. · International Society for Neuroregulation & Research Conference (virtual)</div></div>
+        <div class="side">Poster</div>
+      </div>
+    
+      <div class="item first">
+        <div class="when">Sep 2024</div>
+        <div><div class="what">Factors associated with licensed psychotherapists' likelihood to implement EEG neurofeedback into outpatient mental health practice</div><div class="meta">Norris, W.K. & Rojo, M.R. · International Society for Neuroregulation & Research Conference, Chicago, IL</div></div>
+        <div class="side">Poster<br><span style="color: var(--uams-red)">Awarded IQCB Scholarly Research Award</span></div>
+      </div>
+    
+    </div>
+    
+  
+    
+    
+    <h3>National</h3>
+    <div class="panel">
+    
+      <div class="item first">
+        <div class="when">Jun 2026</div>
+        <div><div class="what">Associations between resting-state EEG beta power and parkinsonian symptoms in adults recovering from methamphetamine use disorder</div><div class="meta">Norris, W.K. (Presenter), Kemp, A.S., Westfall, B., Pillai, L., Gilbreath, D., Russell-Fitzgerald, L., Larson-Prior, L., Virmani, T., & Oliveto, A. · College on Problems of Drug Dependence Annual Scientific Meeting, Portland, OR</div></div>
+        <div class="side">Poster</div>
+      </div>
+    
+      <div class="item first">
+        <div class="when">Apr 2026</div>
+        <div><div class="what">Developing standardized, neurophysiologically-informed EEG neurofeedback protocols: A translational neuroscience approach</div><div class="meta">Norris, W.K. (Presenter), Kemp, A.S., Davelaar, E.J., Anderson, J.C., & Larson-Prior, L. · Association for Clinical and Translational Science Annual Meeting, Milwaukee, WI</div></div>
+        <div class="side">Poster</div>
+      </div>
+    
+      <div class="item first">
+        <div class="when">May 2025</div>
+        <div><div class="what">Research to Practice: The Application of Implementation Science to EEG Neurofeedback and Beyond</div><div class="meta">Norris, W.K. · AAPB 55th Annual Scientific Meeting, San Diego, CA</div></div>
+        <div class="side">Oral</div>
+      </div>
+    
+      <div class="item">
+        <div class="when">Apr 2022</div>
+        <div><div class="what">Pregnant Incarcerated Women in Arkansas: A 5-Year Retrospective Chart Review</div><div class="meta">Steely Smith, M., Bull, C., Norris, W.K., & Zielinski, M.J. · Academic & Health Policy Conference on Criminal Justice Health (virtual)</div></div>
+        <div class="side">Oral</div>
+      </div>
+    
+    </div>
+    
+  
+    
+    
+    <h3>Regional, state & local</h3>
+    <div class="panel">
+    
+      <div class="item">
+        <div class="when">Nov 2025</div>
+        <div><div class="what">Complementary by Design - A Mixed Methods Workshop to Optimize Your Research</div><div class="meta">Norris, W.K. (Roundtable Panelist) · UAMS Translational Research Institute, Little Rock, AR</div></div>
+        <div class="side">Panel</div>
+      </div>
+    
+      <div class="item first">
+        <div class="when">Apr 2025</div>
+        <div><div class="what">Associations between mental health treatment utilization and mental health diagnosis in a diverse sample of rape survivors</div><div class="meta">Norris, W.K. (Presenter), Anderson, R.C., & Anderson, J.C. · UAMS Student Research Day, Little Rock, AR</div></div>
+        <div class="side">Poster</div>
+      </div>
+    
+      <div class="item first">
+        <div class="when">Mar 2024</div>
+        <div><div class="what">Cost, research, and education: Practitioners' perspectives on making neurofeedback more accessible</div><div class="meta">Norris, W.K. (Presenter) & Rojo, M.R. · UAMS Student Research Day, Little Rock, AR</div></div>
+        <div class="side">Poster</div>
+      </div>
+    
+      <div class="item first">
+        <div class="when">Nov 2023</div>
+        <div><div class="what">Coming Home to the Brain: Neurofeedback in Mental Health Treatment</div><div class="meta">Norris, W.K. (Presenter) · Arkansas Counseling Association Conference, Little Rock, AR</div></div>
+        <div class="side">Oral</div>
+      </div>
+    
+      <div class="item first">
+        <div class="when">Sep 2016</div>
+        <div><div class="what">Cyberbullying and the Atrophy of Empathy</div><div class="meta">Norris, W.K. (Presenter), & Casey, S. · Arkansas Christian Counselors and Therapists State Conference, Little Rock, AR</div></div>
+        <div class="side">Oral</div>
+      </div>
+    
+    </div>
+    
+  
+</section>
+
+<!-- ============================== TEACHING -->
+<section id="teaching">
+  <h2>Teaching &amp; Mentoring</h2>
+  <h3>Courses</h3>
+  <div class="panel"><table>
+    <thead><tr><th>Term</th><th>Course</th><th>Level</th><th>Institution</th><th>Role</th></tr></thead>
+    <tbody><tr><td>Fall 2026</td><td>NURS 71053: Theoretical Foundations for Advanced Nursing Practice and Research</td><td>Doctoral (DNP)</td><td>UAMS</td><td>Instructor</td></tr><tr><td>Summer 2026</td><td>NURS 71153: Clinical Prevention & Health Promotion</td><td>Doctoral (DNP)</td><td>UAMS</td><td>Instructor</td></tr><tr><td>Spring 2026</td><td>NURS 72103: Evidence-Based Practice</td><td>Doctoral (DNP)</td><td>UAMS</td><td>Instructor</td></tr><tr><td>Fall 2025</td><td>NURS 71053: Theoretical Foundations for Advanced Nursing Practice and Research</td><td>Doctoral (DNP)</td><td>UAMS</td><td>Instructor</td></tr><tr><td>Summer 2025</td><td>NURS 52574: Psychiatric Mental Health Nursing Theory II (guest lecture: Mental Health Licensure & Billing 101)</td><td>Masters</td><td>UAMS</td><td>Guest lecturer</td></tr><tr><td>Fall 2024</td><td>PSYC 3323: Abnormal Psychology</td><td>Undergraduate</td><td>University of Central Arkansas</td><td>Instructor & course design</td></tr><tr><td>Summer 2020</td><td>CNL 8013: Assessments</td><td>Masters</td><td>John Brown University</td><td>Instructor</td></tr><tr><td>2017-2019</td><td>CNL 8813: Practicum (5 sections)</td><td>Masters</td><td>John Brown University</td><td>Instructor</td></tr><tr><td>2015-2017</td><td>PSYC 2300 / PSYC 4370 (3 sections)</td><td>Undergraduate</td><td>University of Arkansas at Little Rock</td><td>Instructor</td></tr></tbody>
+  </table></div>
+  <h3>Mentoring &amp; supervision</h3>
+  <div class="panel">
+    <div class="item"><div class="when">2019-2021</div><div class="what">Amanda Robinson, MS, LAC</div><div class="side">Clinical supervision</div></div>
+  
+    <div class="item"><div class="when">2019-2021</div><div class="what">Marious Tolbert, MS, LAC</div><div class="side">Clinical supervision</div></div>
+  
+    <div class="item"><div class="when">2019-2021</div><div class="what">Alyson Walker, MS, LAC</div><div class="side">Clinical supervision</div></div>
+  
+    <div class="item"><div class="when">2019-2020</div><div class="what">Deanna Smith, MS, LAC</div><div class="side">Clinical supervision</div></div>
+  </div>
+</section>
+
+<!-- ============================== SERVICE -->
+<section id="service">
+  <h2>Service &amp; Peer Review</h2>
+  
+    
+    
+    <h3>Professional & national</h3>
+    <div class="panel">
+      <div class="item"><div class="when">2025-2026</div><div><div class="what">Scientific Meeting Committee Member</div><div class="meta">Association for Applied Psychophysiology & Biofeedback (AAPB)</div></div><div class="side">National</div></div>
+    
+      <div class="item"><div class="when">2025</div><div><div class="what">Conference Peer Review Committee Member</div><div class="meta">International Society for Neuroregulation & Research (ISNR)</div></div><div class="side">International</div></div>
+    
+      <div class="item"><div class="when">2025-2026</div><div><div class="what">Conference Committee Member</div><div class="meta">Arkansas Counseling Association (ArCA)</div></div><div class="side">State</div></div>
+    </div>
+    
+  
+    
+    
+    <h3>University & college</h3>
+    <div class="panel">
+      <div class="item"><div class="when">2025-present</div><div><div class="what">Committee Member</div><div class="meta">UAMS Dept. of Biomedical Informatics Access, Opportunity, & Access (AOA) Committee</div></div><div class="side">University</div></div>
+    
+      <div class="item"><div class="when">2025-present</div><div><div class="what">Committee Member</div><div class="meta">UAMS College of Nursing Research / Arkansas Nursing Research Day Committee</div></div><div class="side">College</div></div>
+    </div>
+    
+  
+  <h3>Ad hoc journal reviewer</h3>
+  <div class="panel"><div class="chips"><span class="chip">BMC Psychology</span><span class="chip">Pilot and Feasibility Studies</span><span class="chip">International Journal of Sexual Health</span><span class="chip">BMC Women's Health</span><span class="chip">BMC Medical Ethics</span><span class="chip">BMC Geriatrics</span><span class="chip">Journal of Neuroregulation</span><span class="chip">Journal of Trauma & Loss</span><span class="chip">Journal of Traumatology</span><span class="chip">Translational Behavioral Medicine</span></div></div>
+  <h3>Professional memberships</h3>
+  <div class="panel">
+    <div class="item"><div class="when">2023-2026</div><div class="what">International Society for Neuroregulation & Research</div><div></div></div>
+  
+    <div class="item"><div class="when">2023-present</div><div class="what">Arkansas Counseling Association</div><div></div></div>
+  
+    <div class="item"><div class="when">2015-2019</div><div class="what">American Counseling Association</div><div></div></div>
+  </div>
+</section>
+
+<!-- ============================== HONORS -->
+<section id="honors">
+  <h2>Honors &amp; Awards</h2>
+  <div class="panel">
+    <div class="item"><div class="when">2024</div><div class="what">IQCB Scholarly Research Award, International Society for Neuroregulation & Research</div><div></div></div>
+  
+    <div class="item"><div class="when">2023</div><div class="what">UAMS License Plate Scholarship</div><div></div></div>
+  
+    <div class="item"><div class="when">2008</div><div class="what">Cum Laude Graduate, Harding University</div><div></div></div>
+  
+    <div class="item"><div class="when">2005</div><div class="what">Valedictorian Scholarship, Harding University</div><div></div></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  Updated December 04, 2026. Citation counts from OpenAlex; publications checked against ORCID; NIH grants from NIH RePORTER.<br>
+  Dashboard and data system created with help from Claude (Anthropic).
+</footer>
+
+<script>
+  const css = getComputedStyle(document.documentElement);
+  const color = name => css.getPropertyValue(name).trim();
+  new Chart(document.getElementById("pubChart"), {
+    type: "bar",
+    data: {
+      labels: [2022, 2023, 2024, 2025, 2026],
+      datasets: [
+        { label: "First-author, published", data: [1, 0, 2, 1, 1], backgroundColor: color("--uams-red") },
+        { label: "First-author, in review / accepted", data: [0, 0, 0, 1, 2], backgroundColor: "#d9a3ac" },
+        { label: "Co-author, published", data: [0, 0, 0, 1, 1], backgroundColor: color("--gray") },
+        { label: "Co-author, in review / accepted", data: [0, 0, 0, 2, 3], backgroundColor: "#cfcfcf" }
+      ].map(d => ({ ...d, maxBarThickness: 34, borderColor: "#fff", borderWidth: { top: 2 } }))
+    },
+    options: {
+      maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { stacked: true, grid: { display: false }, ticks: { color: color("--text-secondary") } },
+        y: { stacked: true, beginAtZero: true, suggestedMax: 8, ticks: { stepSize: 1, color: color("--text-secondary") }, grid: { color: color("--line") } }
+      }
+    }
+  });
+</script>
+</body>
+</html>
